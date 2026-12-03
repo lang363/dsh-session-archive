@@ -1,0 +1,61 @@
+{
+  "name": "dsh-session-archive",
+  "version": "1.0.0",
+  "description": "批量归档、恢复、检索和预览会话，整理闲置会话，并检查会话存储。 · Batch archive, restore, search, and preview sessions, organize idle sessions, and diagnose session storage.",
+  "icon": "./assets/icon.svg",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs test/*.test.cjs"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dshm",
+    "dsh-plugin",
+    "archive",
+    "session-management",
+    "restore",
+    "diagnose"
+  ],
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.2.3-alpha.3"
+  }
+}

@@ -1,0 +1,4 @@
+.virtfs_metadata/
+node_modules/
+*.tgz
+.DS_Store

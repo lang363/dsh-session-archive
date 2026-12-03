@@ -1,0 +1,8 @@
+dsh-session-archive
+
+Portions of the host-side settings and archive logic are adapted from
+@michengai/dsh-archive-manager 1.5.1 by MichengAI, licensed under the Apache License 2.0.
+Upstream: https://github.com/MichengAI/dsh-archive-manager
+
+This adaptation uses a separate package and storage namespace, a new Web UI,
+and narrower host operations. It does not redistribute upstream branding.
