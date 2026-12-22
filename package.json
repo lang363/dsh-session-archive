@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-archive",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "批量归档、恢复、检索和预览会话，整理闲置会话，并检查会话存储。 · Batch archive, restore, search, and preview sessions, organize idle sessions, and diagnose session storage.",
   "icon": "./assets/icon.svg",
   "type": "module",
@@ -56,6 +56,6 @@
   "license": "Apache-2.0",
   "engines": {
     "node": ">=22",
-    "dsh": "0.2.3-alpha.3"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   }
 }

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import zlib from 'node:zlib';
 import { apply } from '../lib/index.js';
-import { diagnoseSessionCaches, previewSession, rebuildSessionCaches, searchSessionContent } from '../lib/archive-ops.js';
+import { previewSession, searchSessionContent } from '../lib/archive-ops.js';
 import { cleanOrphanSubagents, deleteSessions, diagnoseDamagedLogs, diagnoseOrphanSubagents, inspectLogHeader } from '../lib/jsonl-storage.js';
 
 function captureRoutes(services = {}) {
@@ -212,24 +212,4 @@ test('preview/search expose only user/assistant text from ordinary workspace ses
   const preview = await previewSession(ctx, { sessionId: 'ordinary' });
   assert.deepEqual(preview.messages.map((x) => x.text), ['你好世界', 'Response']);
   assert.equal(closed, 2);
-});
-
-test('projection diagnosis does not write; explicit rebuild rejects stale identity and persists through official cache', async (t) => {
-  const { ctx, add, persistence } = await fixture(t);
-  await add('session');
-  const snapshots = new Map(); let writes = 0;
-  ctx.sessionProjectionCache = {
-    cachedSnapshot: ({ id }) => snapshots.get(id),
-    coldSnapshot: ({ id }) => {
-      writes++;
-      const next = { values: { title: 'a title' } }; snapshots.set(id, next); return next;
-    },
-  };
-  persistence.open = async (id) => ({ header: (await persistence.stat(id)).header, read: async () => ({ events: [] }), close: async () => {} });
-  const diagnosis = await diagnoseSessionCaches(ctx);
-  assert.equal(diagnosis.count, 1);
-  assert.equal(writes, 0);
-  assert.deepEqual((await rebuildSessionCaches(ctx, { items: [{ sessionId: 'session', identity: 'stale' }] })).skippedSessionIds, ['session']);
-  assert.deepEqual((await rebuildSessionCaches(ctx, { items: diagnosis.items })).rebuiltSessionIds, ['session']);
-  assert.equal(writes, 1);
 });
